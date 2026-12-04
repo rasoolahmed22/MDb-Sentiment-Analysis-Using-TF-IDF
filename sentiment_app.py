@@ -34,7 +34,7 @@ def preprocess_text(review):
 # ---------------- LOAD TRAINED FILES ----------------
 @st.cache_resource
 def load_artifacts():
-    model = joblib.load("sentiment_model(1).pkl")
+    model = joblib.load("sentiment_model.pkl")
     vectorizer = joblib.load("tfidf_vectorizer.pkl")
     return model, vectorizer
 
@@ -42,7 +42,7 @@ try:
     model, tfidf = load_artifacts()
 except FileNotFoundError as e:
     st.error(
-        f"Could not find {e.filename}. Keep app.py, sentiment_model(1).pkl, "
+        f"Could not find {e.filename}. Keep app.py, sentiment_model.pkl, "
         "and tfidf_vectorizer.pkl in the same folder."
     )
     st.stop()
